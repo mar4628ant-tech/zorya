@@ -5,144 +5,239 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Zorya · tu asistente 3D de escritorio</title>
 <meta name="description" content="Zorya es una asistente 3D de escritorio para Windows, con voz. Enciendes la PC y alguien te saluda. Apúntate a la lista de espera.">
-<meta name="theme-color" content="#07090e">
+<meta name="theme-color" content="#05070f">
 <link rel="preload" href="assets/fuentes/ChakraPetch-SemiBold.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="assets/base.css">
-<link rel="stylesheet" href="assets/a.css">
-<link rel="stylesheet" href="assets/historia.css">
-<script>document.documentElement.classList.add("js")</script>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 32 32%27%3E%3Ccircle cx=%2716%27 cy=%2716%27 r=%2711%27 fill=%27none%27 stroke=%27%238cd3ff%27 stroke-width=%273%27/%3E%3C/svg%3E">
+<link rel="stylesheet" href="assets/estilo.css">
+<script>document.documentElement.classList.add("js");(function(){var d=document.documentElement,s="";try{s=localStorage.getItem("zorya-anim")||"";}catch(e){}d.setAttribute("data-anim",s==="si"||s==="no"?s:(matchMedia("(prefers-reduced-motion: reduce)").matches?"no":"si"));})();try{if(!localStorage.getItem("zorya-visto"))document.documentElement.classList.add("ent")}catch(e){}</script>
 </head>
 <body>
+<canvas id="cielo" aria-hidden="true"></canvas>
+
+<div class="entrada" id="entrada" role="dialog" aria-modal="true" aria-label="Despertar a Zorya" hidden>
+  <canvas id="aro-c" aria-hidden="true"></canvas>
+  <button type="button" class="despertar" id="despertar">Toca para despertarla</button>
+  <button type="button" class="sin" id="sin">Entrar sin sonido</button>
+</div>
+<button type="button" class="saltar-i" id="saltar-i" hidden>Saltar</button>
 <a class="saltar" href="#contenido">Saltar al contenido</a>
-<header class="heroA">
-  <div class="pts"></div>
-  <div class="barra"><span>Zorya</span><a href="#lista">Lista de espera</a></div>
-  <h1 class="nombre">ZORYA</h1>
-  <div class="panel"><video src="assets/hero.mp4" poster="assets/hero.jpg" autoplay muted loop playsinline preload="auto" aria-label="Zorya, un avatar 3D con audífonos y chamarra negra, bailando sobre un cielo de estrellas"></video></div>
-  <div class="filo"></div>
-  <div class="nombre borde" aria-hidden="true">ZORYA</div>
-  <div class="texto">
-    <span class="etiqueta">Asistente 3D para tu PC · en desarrollo</span>
-    <p class="lema">Enciendes la PC y <span>alguien te saluda.</span></p>
-    <p class="bajada">Zorya es una compañera que vive en tu computadora. Te habla con voz, se acuerda de lo tuyo y te deja en paz cuando juegas.</p>
-    <a class="btn" href="#lista">Apúntate a la lista</a><a class="hero-enlace" href="#conocela">Conócela ↓</a>
+<nav class="barra" aria-label="Principal"><span><i class="logo" aria-hidden="true"></i>Zorya</span><a href="#lista">Lista de espera</a></nav>
+
+<div class="pildora" id="pildora" hidden><span>Tu equipo pidió menos movimiento</span><button type="button" id="pil-si">Ver con animaciones</button></div>
+
+<header class="inicio" id="inicio">
+<div class="cont hero">
+  <div class="escena" id="escena">
+    <div class="orbitas" aria-hidden="true"><i class="o o1"></i><i class="o o2"></i><i class="o o3"></i></div>
+    <div class="base" aria-hidden="true"><span class="disco"></span></div>
+    <div class="marco libre"><img id="zorya" src="assets/saludo-cuerpo-quieta.webp" width="338" height="640" alt="Zorya, un avatar 3D con audífonos y chamarra negra, saludando con la mano"><span class="barrido" aria-hidden="true"></span></div>
+    <div class="hora" id="hora" hidden>Tu hora · <b id="hora-v">--:--</b></div>
   </div>
+  <div class="col-t">
+    <div class="burbuja" id="burbuja" hidden>
+      <span class="punto" aria-hidden="true"></span>
+      <p id="b-txt"><span class="t"></span><span class="r"></span></p>
+      <button type="button" class="voz" id="b-voz" aria-label="Escuchar a Zorya" hidden><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4z" fill="currentColor"/><path d="M16 8.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 12" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></button>
+    </div>
+    <span class="pill">Asistente 3D para tu PC · en desarrollo</span>
+    <h1>Enciendes la PC y <span>alguien te saluda.</span></h1>
+    <p class="bajada">Zorya es una compañera que vive en tu computadora. Te habla con voz, se acuerda de lo tuyo y te deja en paz cuando juegas.</p>
+    <div class="acciones"><a class="btn" href="#lista">Apúntate a la lista</a><a class="btn borde" href="#conocela">Conócela</a></div>
+    <p class="desliza" id="desliza">Desliza para conocerla ↓</p>
+  </div>
+</div>
 </header>
 
 <main id="contenido">
 
-<section class="s problema" id="conocela" aria-labelledby="t-prob">
-<div class="cont">
-<span class="eti rev">01 · El problema</span>
-<h2 id="t-prob" class="rev">Pasas horas frente a tu PC. <span>Y está vacía.</span></h2>
-<p class="rev">Los asistentes de hoy no los eliges tú. Lo que les dices se va a un servidor de otra empresa, muchos cobran por cada mensaje y casi nunca sabes cuándo salen tus datos. Además no saben nada de tu día, y te interrumpen igual cuando estás jugando.</p>
+<section class="giro" id="conocela" aria-labelledby="t-giro">
+<div class="giro-pin">
+<div class="cont giro-in">
+  <div class="g-vis" id="g-vis">
+    <div class="base" aria-hidden="true"><span class="disco"></span></div>
+    <canvas id="giro-c" width="280" height="640" aria-hidden="true"></canvas>
+    <img class="fb" src="assets/saludo-cuerpo-quieta.webp" width="338" height="640" alt="Zorya de cuerpo entero, con audífonos y chamarra negra">
+    <p class="arrastra" id="arrastra" hidden>Arrástrala para girarla</p>
+  </div>
+  <div class="g-txt">
+    <span class="pill">Conócela</span>
+    <h2 id="t-giro">Mírala de cerca.</h2>
+    <ol class="frs" id="frs">
+      <li class="fr on"><span class="k" aria-hidden="true">01</span><h3>Te escucha.</h3><p>Whisper convierte lo que dices en texto, en tu propia PC.</p></li>
+      <li class="fr"><span class="k" aria-hidden="true">02</span><h3>Lo piensa en tu PC.</h3><p>Una IA abierta de 4 mil millones de parámetros, en tu tarjeta de video o en el procesador.</p></li>
+      <li class="fr"><span class="k" aria-hidden="true">03</span><h3>Te contesta con voz.</h3><p>La voz se genera en tu PC con Piper, mientras su avatar 3D mueve la boca al hablar.</p></li>
+    </ol>
+    <div class="pasos" aria-hidden="true"><i class="on"></i><i></i><i></i></div>
+  </div>
+</div>
 </div>
 </section>
 
-<section class="s vision" aria-labelledby="t-vis">
+<section class="s" aria-labelledby="t-prob">
 <div class="cont">
-<span class="eti rev">02 · La visión</span>
-<h2 id="t-vis" class="rev">Una compañera que vive en tu PC, no en un servidor.</h2>
-<p class="t rev">Zorya hace lo de todos los días en tu propia computadora: escucha, piensa y te contesta ahí mismo. Te conoce porque tú le cuentas, te cuida el día y sabe cuándo callarse.</p>
-<p class="frase rev">Tú decides qué sale de tu PC. Por defecto, nada.</p>
+<div class="cab rev"><span class="pill">El problema</span>
+<h2 id="t-prob">Pasas horas frente a tu PC. Y está vacía.</h2></div>
+<div class="tarj centro rev plano" style="max-width:760px;margin:0 auto"><p>Los asistentes de hoy no los eliges tú. Lo que les dices se va a un servidor de otra empresa, muchos cobran por cada mensaje y casi nunca sabes cuándo salen tus datos. Además no saben nada de tu día, y te interrumpen igual cuando estás jugando.</p></div>
 </div>
 </section>
 
-<section class="que" aria-labelledby="t-que">
+<section class="s" aria-labelledby="t-vis">
 <div class="cont">
-<span class="eti rev">03 · Lo que te da</span>
-<h2 id="t-que" class="rev">Lo que te da.</h2>
+<div class="vision rev"><span class="pill">La visión</span>
+<h2 id="t-vis">Una compañera que vive en tu PC, no en un servidor.</h2>
+<p style="margin-top:18px">Zorya hace lo de todos los días en tu propia computadora: escucha, piensa y te contesta ahí mismo. Te conoce porque tú le cuentas, te cuida el día y sabe cuándo callarse.</p>
+<p class="frase">Tú decides qué sale de tu PC. Por defecto, nada.</p></div>
+</div>
+</section>
 
-<article class="momento m1 rev">
-  <div class="marco"><span class="sello">Alarmas y recordatorios</span><div class="pantalla"><video src="assets/recordatorios.mp4" poster="assets/recordatorios.jpg" muted loop playsinline preload="metadata" aria-label="Zorya en su ventana: se le pide una alarma a las 6:30 y aparece en Lo que viene"></video></div></div>
-  <div><span class="num" aria-hidden="true">01</span>
+<section class="s" aria-labelledby="t-que">
+<div class="cont">
+<div class="cab rev"><span class="pill">Lo que te da</span>
+<h2 id="t-que">Lo que te da.</h2></div>
+<div class="rejilla g3">
+<article class="tarj ben rev">
+  <div class="marco"><video src="assets/recordatorios.mp4" poster="assets/recordatorios.jpg" width="540" height="960" muted loop playsinline preload="metadata" aria-label="Zorya en su ventana: se le pide una alarma a las 6:30 y aparece en Lo que viene"></video></div>
+  <span class="rot">Alarmas y recordatorios</span>
   <h3>No se te olvida nada.</h3>
-  <p>Ponle una alarma, pídele que te recuerde algo o anota un pendiente con la voz. Cuando llega la hora, te lo dice en voz alta.</p></div>
+  <p>Ponle una alarma, pídele que te recuerde algo o anota un pendiente con la voz. Cuando llega la hora, te lo dice en voz alta.</p>
 </article>
-
-<article class="momento m2 rev">
-  <div class="marco"><span class="sello">Voz y charla</span><div class="pantalla"><video src="assets/voz.mp4" poster="assets/voz.jpg" muted loop playsinline preload="metadata" aria-label="Zorya contestando un mensaje escrito en su ventana"></video></div></div>
-  <div><span class="num" aria-hidden="true">02</span>
+<article class="tarj ben rev" style="--d:.1s">
+  <div class="marco"><video src="assets/voz.mp4" poster="assets/voz.jpg" width="540" height="960" muted loop playsinline preload="metadata" aria-label="Zorya contestando un mensaje escrito en su ventana"></video></div>
+  <span class="rot">Voz y charla</span>
   <h3>Alguien con quien platicar.</h3>
-  <p>Le hablas, te contesta con voz y en español. Para platicar no necesita internet. Recuerda lo que le pides que recuerde, y tú puedes verlo y borrarlo cuando quieras.</p></div>
+  <p>Le hablas, te contesta con voz y en español. Para platicar no necesita internet. Recuerda lo que le pides que recuerde, y tú puedes verlo y borrarlo cuando quieras.</p>
 </article>
-
-<article class="momento m3 rev">
-  <div class="marco"><span class="sello">Música</span><div class="pantalla"><video src="assets/baile.mp4" poster="assets/baile.jpg" muted loop playsinline preload="metadata" aria-label="Zorya bailando con luces de colores"></video></div></div>
-  <div><span class="num" aria-hidden="true">03</span>
-  <h3>Tu música, con alguien que la baila.</h3>
-  <p>Escucha lo que suena en tu PC, sigue el ritmo y baila al compás.</p>
-  <p class="nota">El audio solo se analiza en memoria: no se guarda ni sale de tu PC.</p></div>
-</article>
-
-<article class="momento m4 rev">
-  <div class="marco"><span class="sello">Modo juego</span><div class="pantalla"><img src="assets/juego.jpg" width="720" height="733" alt="Zorya saludando con el letrero Modo juego" loading="lazy"></div></div>
-  <div><span class="num" aria-hidden="true">04</span>
+<article class="tarj ben rev" style="--d:.2s">
+  <div class="marco"><img src="assets/juego.jpg" width="720" height="734" alt="Zorya saludando con el letrero Modo juego" loading="lazy"></div>
+  <span class="rot">Modo juego</span>
   <h3>Respeta tu juego.</h3>
-  <p>Cuando abres un juego a pantalla completa, deja de escuchar y libera la tarjeta de video. Vuelve cuando cierras el juego.</p></div>
+  <p>Cuando abres un juego a pantalla completa, deja de escuchar y libera la tarjeta de video. Vuelve cuando cierras el juego.</p>
 </article>
 </div>
-</section>
-
-<section class="s distinta" aria-labelledby="t-dist">
-<div class="cont">
-<span class="eti rev">04 · Lo que la hace distinta</span>
-<h2 id="t-dist" class="rev">No te dice que hizo algo que no hizo.</h2>
-<p class="t rev">Los asistentes a veces dicen "listo" aunque no hayan hecho nada. Zorya revisa lo que dice contra lo que de verdad hizo, y si no cuadra, te avisa.</p>
-<blockquote class="rev">“Ojo: eso no lo hice, solo lo dije.”</blockquote>
-<p class="chica rev">Tampoco inventa la hora, el clima ni lo que usa tu PC: si no lo midió, no lo dice.</p>
 </div>
 </section>
 
-<section class="s quien" aria-labelledby="t-quien">
+<section class="baile" id="baile" aria-labelledby="t-baile">
+<canvas id="haces" aria-hidden="true"></canvas>
+<div class="cont baile-in">
+  <div class="b-txt rev"><span class="pill">Música</span>
+  <h2 id="t-baile">Tu música, con alguien que la baila.</h2>
+  <p>Escucha lo que suena en tu PC, sigue el ritmo y baila al compás.</p>
+  <p>El audio solo se analiza en memoria: no se guarda ni sale de tu PC.</p></div>
+  <div class="b-vid rev" style="--d:.15s"><div class="marco"><video src="assets/baile.mp4" poster="assets/baile.jpg" width="540" height="960" muted loop playsinline preload="metadata" aria-label="Zorya bailando con luces de colores"></video></div></div>
+</div>
+</section>
+
+<section class="s" aria-labelledby="t-dist">
 <div class="cont">
-<span class="eti rev">05 · Para quién es</span>
-<h2 id="t-quien" class="rev">Para quién es.</h2>
-<div class="cols">
-  <div class="col rev"><h3>Si juegas</h3><p>Se calla cuando entras a un juego y te avisa si la tarjeta se calienta de más.</p></div>
-  <div class="col rev"><h3>Si estudias</h3><p>Pomodoro de 25 y 5 minutos, cuánto falta para tu examen y te ayuda con las ecuaciones que tienes en pantalla.</p></div>
-  <div class="col rev"><h3>Si pasas el día en la PC</h3><p>La primera vez que la abres cada día te dice lo que tienes hoy, te dice la hora de otro país y te recuerda lo que se te iba a olvidar.</p></div>
+<div class="cab rev" style="margin-bottom:0"><span class="pill">Lo que la hace distinta</span>
+<h2 id="t-dist">No te dice que hizo algo que no hizo.</h2>
+<p style="margin-top:18px">Los asistentes a veces dicen "listo" aunque no hayan hecho nada. Zorya revisa lo que dice contra lo que de verdad hizo, y si no cuadra, te avisa.</p></div>
+<div class="ojo tarj plano rev" id="ojo">
+  <div class="msg otro"><span class="quien">Otro asistente</span><p class="bub">Listo ✓</p></div>
+  <div class="msg ella"><span class="quien">Zorya</span><blockquote class="bub">“Ojo: eso no lo hice, solo lo dije.”</blockquote></div>
+  <p class="pie">Tampoco inventa la hora, el clima ni lo que usa tu PC: si no lo midió, no lo dice.</p>
+</div>
+</div>
+</section>
+
+<section class="s" aria-labelledby="t-quien">
+<div class="cont">
+<div class="cab rev"><span class="pill">Para quién es</span>
+<h2 id="t-quien">Para quién es.</h2></div>
+<div class="rejilla g3">
+  <div class="tarj rev"><h3>Si juegas</h3><p>Se calla cuando entras a un juego y te avisa si la tarjeta se calienta de más.</p></div>
+  <div class="tarj rev" style="--d:.1s"><h3>Si estudias</h3><p>Pomodoro de 25 y 5 minutos, cuánto falta para tu examen y te ayuda con las ecuaciones que tienes en pantalla.</p></div>
+  <div class="tarj rev" style="--d:.2s"><h3>Si pasas el día en la PC</h3><p>La primera vez que la abres cada día te dice lo que tienes hoy, te dice la hora de otro país y te recuerda lo que se te iba a olvidar.</p></div>
+</div>
+</div>
+</section>
+
+<section class="s" aria-labelledby="t-como">
+<div class="cont">
+<div class="cab rev"><span class="pill">Cómo funciona</span>
+<h2 id="t-como">Cómo funciona.</h2>
+<p style="margin-top:18px">Todo esto pasa dentro de tu PC, en unos segundos.</p></div>
+<div class="linea" id="linea">
+  <div class="hilo" id="hilo" aria-hidden="true"><i class="fill" id="hilo-f"></i><i class="pulso" id="pulso"></i></div>
+  <ol>
+  <li class="paso rev"><span class="n">1</span><div class="tarj"><h3>Te escucha.</h3><p>El micrófono pasa primero por un filtro que separa tu voz del ruido. Luego Whisper, un modelo de transcripción, convierte lo que dijiste en texto en tu propia PC.</p></div></li>
+  <li class="paso rev"><span class="n">2</span><div class="tarj"><h3>Sabe cuándo le hablas a ella.</h3><p>Solo contesta si dices "Zorya", si usas el atajo para hablar o si le escribes. Justo después de contestarte, por unos segundos, puedes seguir sin repetir su nombre.</p></div></li>
+  <li class="paso rev"><span class="n">3</span><div class="tarj"><h3>Lo sencillo lo hace directo.</h3><p>Alarmas, recordatorios, la hora, la música o una cuenta los resuelve el programa sin pasar por la IA: es más rápido y no se equivoca con los números.</p></div></li>
+  <li class="paso rev"><span class="n">4</span><div class="tarj"><h3>Lo demás lo piensa una IA local.</h3><p>Un modelo de lenguaje abierto de 4 mil millones de parámetros (hoy, Qwen 3.5) corre en tu tarjeta de video, o en el procesador si no tienes.</p></div></li>
+  <li class="paso rev"><span class="n">5</span><div class="tarj"><h3>Revisa antes de hablar.</h3><p>Si lo que va a decir no cuadra con lo que de verdad hizo o midió, no lo dice y te avisa.</p></div></li>
+  <li class="paso rev"><span class="n">6</span><div class="tarj"><h3>Te contesta con voz.</h3><p>La voz se genera en tu PC con Piper, mientras su avatar 3D mueve la boca al hablar.</p></div></li>
+  </ol>
+</div>
+</div>
+</section>
+
+<section class="s" aria-labelledby="t-porque">
+<div class="cont">
+<div class="cab rev"><span class="pill">Por qué está hecha así</span>
+<h2 id="t-porque">Por qué está hecha así.</h2></div>
+<div class="rejilla g2">
+  <div class="tarj razon rev"><h3>En tu PC y no en la nube.</h3><p>Para que lo que le cuentas no salga de tu casa, para que no te cobren por cada mensaje y para que funcione aunque se caiga el internet.</p></div>
+  <div class="tarj razon rev" style="--d:.08s"><h3>Una IA pequeña.</h3><p>Cabe en una tarjeta de video normal y deja espacio para tus juegos. A cambio no sabe todo; por eso lo importante lo hace el programa y no la IA.</p></div>
+  <div class="tarj razon rev"><h3>Que pida su nombre.</h3><p>Para que no conteste pláticas que no son con ella, ni la tele, ni un video.</p></div>
+  <div class="tarj razon rev" style="--d:.08s"><h3>Modo juego automático.</h3><p>Un juego necesita toda tu tarjeta. Al abrir uno, ella la libera y deja de escuchar.</p></div>
+  <div class="tarj razon rev" style="grid-column:1/-1"><h3>Avisar en vez de inventar.</h3><p>Una IA que dice "listo" sin haber hecho nada es peor que una que dice "no pude".</p></div>
 </div>
 </div>
 </section>
 
 <section class="s plan" aria-labelledby="t-plan">
 <div class="cont">
-<span class="eti rev" style="color:var(--tenue)">06 · Plan, no promesa</span>
-<h2 id="t-plan" class="rev">Está en desarrollo. Así sigue.</h2>
-<ol>
-  <li class="rev"><span class="cuando">Próximo</span><h3>Prueba con pocas personas</h3><p>Las primeras de la lista la instalan en su PC y dicen qué mejorar.</p></li>
-  <li class="rev"><span class="cuando">Después</span><h3>Su voz propia</h3><p>Una voz hecha para ella.</p></li>
-  <li class="rev"><span class="cuando">Después</span><h3>Llegar a más gente</h3><p>Steam y más formas de usarla, como un modo en la nube que tú prendes si lo quieres y que te avisa cada vez que se usa.</p></li>
-</ol>
+<div class="cab rev"><span class="pill" style="color:var(--tenue)">Plan, no promesa</span>
+<h2 id="t-plan">Está en desarrollo. Así sigue.</h2></div>
+<div class="rejilla g3">
+  <div class="tarj rev"><span class="cuando">Próximo</span><h3>Prueba con pocas personas</h3><p>Las primeras de la lista la instalan en su PC y dicen qué mejorar.</p></div>
+  <div class="tarj rev" style="--d:.1s"><span class="cuando">Después</span><h3>Su voz propia</h3><p>Una voz hecha para ella.</p></div>
+  <div class="tarj rev" style="--d:.2s"><span class="cuando">Después</span><h3>Llegar a más gente</h3><p>Steam y más formas de usarla, como un modo en la nube que tú prendes si lo quieres y que te avisa cada vez que se usa.</p></div>
+</div>
 </div>
 </section>
 
-<section class="pc" aria-labelledby="t-pc">
+<section class="s" aria-labelledby="t-spec">
 <div class="cont">
-<h2 id="t-pc" class="rev">¿Para qué PC es?</h2>
-<ul class="rev">
-  <li>Windows 10 u 11.</li>
-  <li>Mejor con tarjeta de video<small>Contesta más rápido y baila más fluido.</small></li>
-  <li>Sin tarjeta también funciona<small>Solo que tarda más en contestar.</small></li>
-</ul>
+<div class="cab rev"><span class="pill">Especificaciones</span>
+<h2 id="t-spec">Especificaciones.</h2></div>
+<div class="tarj spec plano rev" id="spec" style="max-width:900px;margin:0 auto">
+<dl class="tabla">
+  <div><dt>Sistema</dt><dd>Windows 10 u 11 de 64 bits.</dd></div>
+  <div><dt>Espacio en disco</dt><dd>Unos <span class="num" data-n="5">5</span> a <span class="num" data-n="6">6</span> GB (estimado).</dd></div>
+  <div><dt>Tarjeta de video</dt><dd>Recomendada. La IA ocupa unos <span class="num" data-n="3">3</span> GB de memoria de video. Probada con una NVIDIA de 8 GB.</dd></div>
+  <div><dt>Sin tarjeta</dt><dd>También funciona, más lento. Tarda unos <span class="num" data-n="6">6</span> s en empezar a contestar con un Ryzen 7 5700G y unos <span class="num" data-n="18">18</span> s con una laptop Core i5 de 2017.</dd></div>
+  <div><dt>Con tarjeta</dt><dd>Empieza a contestarte unos <span class="num" data-n="2.5" data-dec="1">2,5</span> s después de que terminas de hablar (con la IA ya cargada; la primera vez, unos 9 s).</dd></div>
+  <div><dt>Audio</dt><dd>Micrófono y bocinas o audífonos: cualquiera.</dd></div>
+  <div><dt>Internet</dt><dd>No lo necesita para platicar, recordatorios ni alarmas. Sí para el clima.</dd></div>
+  <div><dt>Idioma</dt><dd>Español.</dd></div>
+  <div><dt>IA de conversación</dt><dd>Modelo abierto de 4 mil millones de parámetros (hoy, Qwen 3.5), en tu PC.</dd></div>
+  <div><dt>Transcripción</dt><dd>Whisper, en tu PC.</dd></div>
+  <div><dt>Voz</dt><dd>Piper, en tu PC.</dd></div>
+  <div><dt>Avatar</dt><dd>3D (VRM), con bailes y poses.</dd></div>
+</dl></div>
+<p class="nota rev">Medido en equipos de prueba; puede cambiar antes de salir.</p>
 </div>
 </section>
 
-<section class="lista" id="lista" aria-labelledby="t-lista">
+<section class="s lista" id="lista" aria-labelledby="t-lista">
 <div class="cont">
-<span class="etiqueta">En desarrollo</span>
-<h2 id="t-lista" class="rev" style="margin-top:.4em">Sé de los primeros en <em>conocerla</em>.</h2>
-<p class="sub rev">Apúntate y te aviso cuando haya prueba.</p>
+<div class="cierre rev">
+<div class="aro-c" aria-hidden="true"><span class="aro-l"></span><img id="zorya-c" src="assets/saludo-cuerpo-quieta.webp" width="338" height="640" alt="" loading="lazy"></div>
+<h2 id="t-lista">Sé de los primeros en conocerla.</h2>
+<p style="margin:16px auto 0">Apúntate y te aviso cuando haya prueba.</p>
 <!-- ENLACE DEL FORMULARIO: formulario de Google. Es el único lugar donde va. -->
-<a class="btn grande rev" href="https://docs.google.com/forms/d/e/1FAIpQLScF8iQnRstkFZgYWcRqAZVNafaLVtFja5rHJfQCPT6lPqHyHg/viewform" target="_blank" rel="noopener">Apúntate a la lista</a>
+<a class="btn" href="https://docs.google.com/forms/d/e/1FAIpQLScF8iQnRstkFZgYWcRqAZVNafaLVtFja5rHJfQCPT6lPqHyHg/viewform" target="_blank" rel="noopener">Apúntate a la lista</a>
 <p class="aviso">Solo uso tu correo para avisarte de Zorya y de la prueba. Escríbeme y lo borro. Solo mayores de 18.</p>
+</div>
 </div>
 </section>
 </main>
 
 <footer>
   <span>Hecho por Marcos</span>
+  <button type="button" class="sw" id="sw" aria-label="Cambiar animaciones">Animaciones: <b id="sw-si">sí</b> / <b id="sw-no">no</b></button>
   <a href="https://www.tiktok.com/@thekillermx" rel="noopener">TikTok @thekillermx</a>
 </footer>
 <script src="assets/pagina.js"></script>
