@@ -351,12 +351,19 @@
       setTimeout(function(){el.src=QUIETA;},3800);
     });
   }
+  /* Cierre (2026-12-15): de frente y con la mano arriba aunque no haya movimiento; con movimiento saluda una vez. */
+  function saludaFrente(el){
+    if(reducir)return;
+    var im=new Image(), u="assets/saludo-frente.webp?t="+Date.now();
+    im.onload=function(){el.src=u;setTimeout(function(){el.src="assets/saludo-frente-quieta.webp";},2500);};
+    im.src=u; // se cambia solo ya bajado: mientras baja sigue la quieta
+  }
   function alVer(el,umbral,f){
     if(!("IntersectionObserver" in window)){f();return;}
     var o=new IntersectionObserver(function(es){if(es[0].isIntersecting){o.disconnect();f();}},{threshold:umbral});o.observe(el);
   }
   var cierreImg=$("zorya-c");
-  if(cierreImg&&!reducir)alVer(cierreImg,.6,function(){saluda(cierreImg);});
+  if(cierreImg&&!reducir)alVer(cierreImg,.6,function(){saludaFrente(cierreImg);});
   function terminar(){
     if(fin)return; fin=true; gen++; timers.forEach(clearTimeout);
     if(audio){try{audio.pause();}catch(e){}}
